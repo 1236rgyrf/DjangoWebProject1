@@ -1,0 +1,141 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block page_title %}Обратная связь{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="feedback-heading">
+    <p class="eyebrow">Мнение посетителей</p>
+    <h1 id="feedback-heading">Обратная связь</h1>
+    <p class="lead">Ответьте на несколько вопросов о Py Web Lab. Отзыв поможет понять, какие материалы и разделы сайта стоит улучшить.</p>
+</section>
+
+{% if form != None %}
+<section class="feedback-panel" aria-label="Форма отзыва">
+    <form method="post" class="feedback-form" id="feedback-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-field">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {% for error in form.name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="form-grid">
+            <div class="form-field">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.overall_rating.label_tag }}
+                {{ form.overall_rating }}
+                {% for error in form.overall_rating.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            </div>
+        </div>
+
+        <fieldset class="form-field choice-field">
+            <legend>{{ form.content_rating.label }}</legend>
+            {{ form.content_rating }}
+            {% for error in form.content_rating.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </fieldset>
+
+        <fieldset class="form-field choice-field">
+            <legend>{{ form.design_rating.label }}</legend>
+            {{ form.design_rating }}
+            {% for error in form.design_rating.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </fieldset>
+
+        <fieldset class="form-field choice-field">
+            <legend>{{ form.topics.label }}</legend>
+            {{ form.topics }}
+            {% for error in form.topics.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </fieldset>
+
+        <div class="form-field">
+            {{ form.frequency.label_tag }}
+            {{ form.frequency }}
+            {% for error in form.frequency.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <fieldset class="form-field choice-field">
+            <legend>{{ form.recommend.label }}</legend>
+            {{ form.recommend }}
+            {% for error in form.recommend.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </fieldset>
+
+        <div class="form-field">
+            {{ form.wishes.label_tag }}
+            {{ form.wishes }}
+            <small class="field-hint">
+                При оценке сайта 1 или 2 поле обязательно. При оценке от 3 до 5 его можно оставить пустым.
+                Если заполняете поле, укажите не менее 10 символов.
+            </small>
+            {% for error in form.wishes.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button type="submit" class="button feedback-submit" id="feedback-submit">Отправить отзыв</button>
+    </form>
+</section>
+{% else %}
+<section class="feedback-success" aria-labelledby="thanks-heading">
+    <p class="eyebrow">Ответ принят</p>
+    <h1 id="thanks-heading">Спасибо за отзыв, {{ data.0.value }}!</h1>
+    <p>Ваши ответы успешно обработаны. Ниже приведены данные, которые вы отправили.</p>
+    <div class="feedback-summary">
+        <h2>Ваш отзыв</h2>
+        <dl>
+            {% for item in data %}
+            <div class="summary-row">
+                <dt>{{ item.label }}</dt>
+                <dd>{{ item.value }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+    <a class="button" href="{% url 'home' %}">Вернуться на главную</a>
+    <a class="button button-secondary" href="{% url 'pool' %}">Заполнить ещё раз</a>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if form != None %}
+<script>
+$(document).ready(function () {
+    var submitButton = $('#feedback-submit');
+    var originalButtonColor = submitButton.css('color');
+
+    submitButton.mouseover(function () {
+        $(this).css('color', '#ffe082');
+    });
+
+    submitButton.mouseout(function () {
+        $(this).css('color', originalButtonColor);
+    });
+
+    var inputFields = $('#feedback-form').find(
+        'input[type="text"], input[type="email"], input[type="number"], select, textarea'
+    );
+
+    inputFields.each(function () {
+        $(this).data('original-background', $(this).css('background-color'));
+    });
+
+    inputFields.focus(function () {
+        $(this).css('background-color', '#fff4cc');
+    });
+
+    inputFields.blur(function () {
+        $(this).css('background-color', $(this).data('original-background'));
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

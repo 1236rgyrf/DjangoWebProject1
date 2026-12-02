@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-labelledby="title desc">
+  <title id="title">HTML и CSS</title>
+  <desc id="desc">Две карточки с символами HTML и CSS, обозначающие структуру и оформление веб-страницы.</desc>
+  <rect x="8" y="8" width="424" height="284" rx="24" fill="#eef4ff"/>
+  <rect x="48" y="54" width="148" height="190" rx="18" fill="#e45b35"/>
+  <path d="M90 95h64l-7 86-25 11-25-11z" fill="#fff" opacity=".95"/>
+  <path d="M104 116h36l-2 13h-20l1 11h18l-3 26-16 7-16-7-1-13h13l1 5 4 2 4-2 1-8h-20z" fill="#e45b35"/>
+  <text x="122" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">HTML</text>
+  <rect x="244" y="54" width="148" height="190" rx="18" fill="#2869c7"/>
+  <path d="M285 95h66l-7 86-26 11-26-11z" fill="#fff" opacity=".95"/>
+  <path d="M301 115h35l-2 12h-21l-1 11h20l-3 28-16 7-16-7-1-13h13l1 5 4 2 4-2 1-8h-20z" fill="#2869c7"/>
+  <text x="318" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">CSS</text>
+  <path d="M196 145h48" stroke="#879bb7" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 9"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Python и веб-разработка</title>
+  <desc id="desc">Ноутбук с окном редактора кода, символами Python, HTML и CSS.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#eff6ff"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b48"/><stop offset="1" stop-color="#263f63"/></linearGradient>
+  </defs>
+  <rect x="30" y="25" width="580" height="360" rx="34" fill="url(#bg)"/>
+  <circle cx="520" cy="93" r="31" fill="#bfdbfe"/>
+  <circle cx="104" cy="310" r="22" fill="#c7d2fe"/>
+  <rect x="145" y="76" width="350" height="235" rx="16" fill="#0f1d31"/>
+  <rect x="157" y="88" width="326" height="211" rx="9" fill="url(#screen)"/>
+  <circle cx="174" cy="104" r="4" fill="#fb7185"/><circle cx="190" cy="104" r="4" fill="#fbbf24"/><circle cx="206" cy="104" r="4" fill="#4ade80"/>
+  <rect x="180" y="132" width="112" height="10" rx="5" fill="#93c5fd"/>
+  <rect x="180" y="157" width="180" height="8" rx="4" fill="#a5b4fc"/>
+  <rect x="205" y="178" width="150" height="8" rx="4" fill="#6ee7b7"/>
+  <rect x="205" y="199" width="208" height="8" rx="4" fill="#fcd34d"/>
+  <rect x="180" y="220" width="130" height="8" rx="4" fill="#93c5fd"/>
+  <rect x="205" y="241" width="190" height="8" rx="4" fill="#6ee7b7"/>
+  <path d="M113 316h414l42 34c7 6 3 17-7 17H78c-10 0-14-11-7-17z" fill="#7894b7"/>
+  <path d="M250 319h140l-12 16H262z" fill="#dbeafe"/>
+  <circle cx="465" cy="268" r="43" fill="#ffdf75"/><text x="465" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#24518a">Py</text>
+  <rect x="88" y="111" width="76" height="54" rx="12" fill="#2563eb"/><text x="126" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="white">&lt;/&gt;</text>
+</svg>

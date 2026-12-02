@@ -1,0 +1,39 @@
+{% extends "app/layout.html" %}
+
+{% block page_title %}Видео{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="videos-heading">
+    <p class="eyebrow">Видеоматериалы</p>
+    <h1 id="videos-heading">Видео о Python и веб-разработке</h1>
+    <p class="lead">Два коротких видеоматериала знакомят с основами Python и устройством веб-приложения на Django.</p>
+</section>
+
+<section class="video-grid" aria-label="Видеоматериалы сайта">
+    <article class="video-card">
+        <div class="video-card-content">
+            <p class="eyebrow">Видео 1 · Python</p>
+            <h2>Python: от основ к проектам</h2>
+            <p>Краткое знакомство с языком программирования, его базовыми конструкциями и переходом от небольших примеров к проектам.</p>
+        </div>
+        <video class="site-video" controls preload="metadata" width="1280" height="720" poster="{{ MEDIA_URL }}posters/python-basics.jpg">
+            <source src="{{ MEDIA_URL }}videos/python-basics.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение видео. <a href="{{ MEDIA_URL }}videos/python-basics.mp4">Откройте видеофайл.</a>
+        </video>
+        <p class="video-caption">Продолжительность: около 18 секунд. Формат MP4.</p>
+    </article>
+
+    <article class="video-card">
+        <div class="video-card-content">
+            <p class="eyebrow">Видео 2 · Django</p>
+            <h2>Как устроено веб-приложение Django</h2>
+            <p>Обзор маршрутов, представлений, шаблонов и моделей, которые вместе обеспечивают работу сайта.</p>
+        </div>
+        <video class="site-video" controls preload="metadata" width="1280" height="720" poster="{{ MEDIA_URL }}posters/django-overview.jpg">
+            <source src="{{ MEDIA_URL }}videos/django-overview.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение видео. <a href="{{ MEDIA_URL }}videos/django-overview.mp4">Откройте видеофайл.</a>
+        </video>
+        <p class="video-caption">Продолжительность: около 18 секунд. Формат MP4.</p>
+    </article>
+</section>
+{% endblock %}

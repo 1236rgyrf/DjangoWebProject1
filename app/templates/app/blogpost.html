@@ -1,0 +1,77 @@
+{% extends "app/layout.html" %}
+
+{% block page_title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="article-page">
+    <header class="article-header">
+        <p class="eyebrow">Статья блога</p>
+        <h1>{{ post.title }}</h1>
+        <p class="article-meta">
+            Опубликовано: {{ post.posted|date:"d.m.Y H:i" }}
+            {% if post.author %} · Автор: {{ post.author.get_username }}{% else %} · Автор не указан{% endif %}
+        </p>
+        <p class="article-lead">{{ post.description }}</p>
+    </header>
+
+    {% if post.image and post.image.name != "temp.jpg" %}
+    <figure class="article-image-wrap">
+        <img
+            class="article-image"
+            src="{{ post.image.url }}"
+            alt="Иллюстрация к статье: {{ post.title }}"
+            width="1200"
+            height="675"
+        >
+    </figure>
+    {% endif %}
+
+    <div class="article-content">
+        {{ post.content|linebreaks }}
+    </div>
+</article>
+
+<section class="comments-section" aria-labelledby="comments-heading">
+    <div class="comments-heading-row">
+        <div>
+            <p class="eyebrow">Обсуждение</p>
+            <h2 id="comments-heading">Комментарии</h2>
+        </div>
+        <span class="comments-count">{{ comments|length }}</span>
+    </div>
+
+    {% if user.is_authenticated %}
+    <div class="comment-form-card">
+        <h3>Добавить комментарий</h3>
+        <form method="post" class="comment-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button">Отправить комментарий</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="comment-login-note">
+        <p>Для добавления комментария необходимо войти в учётную запись.</p>
+        <a class="button button-secondary" href="{% url 'login' %}?next={{ request.path|urlencode }}">Войти</a>
+    </div>
+    {% endif %}
+
+    <div class="comment-list">
+        {% for comment in comments %}
+        <article class="comment-card">
+            <div class="comment-card-header">
+                <strong class="comment-author">{{ comment.author.get_username }}</strong>
+                <time datetime="{{ comment.date|date:'c' }}">{{ comment.date|date:"d.m.Y H:i" }}</time>
+            </div>
+            <div class="comment-text">{{ comment.text|linebreaks }}</div>
+        </article>
+        {% empty %}
+        <p class="comments-empty">Пока нет комментариев. Будьте первым, кто поделится мнением.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<p class="back-link">
+    <a class="button button-secondary" href="{% url 'blog' %}">← Назад к списку статей</a>
+</p>
+{% endblock %}

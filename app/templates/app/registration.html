@@ -1,0 +1,23 @@
+{% extends "app/layout.html" %}
+
+{% block page_title %}Регистрация пользователя{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="registration-heading">
+    <p class="eyebrow">Новый аккаунт</p>
+    <h1 id="registration-heading">Регистрация пользователя</h1>
+    <p class="lead">Создайте учётную запись, чтобы войти на сайт Py Web Lab.</p>
+</section>
+
+<section class="auth-panel">
+    {% if regform.non_field_errors %}
+        <div class="auth-errors" role="alert">{{ regform.non_field_errors }}</div>
+    {% endif %}
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ regform.as_p }}
+        <button type="submit" class="button">Зарегистрировать</button>
+    </form>
+    <p class="auth-note">После регистрации можно войти, используя выбранный логин и пароль.</p>
+</section>
+{% endblock %}

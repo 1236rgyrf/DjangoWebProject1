@@ -1,0 +1,50 @@
+{% extends "app/layout.html" %}
+
+{% block page_title %}Добавить статью{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="newpost-heading">
+    <p class="eyebrow">Панель автора</p>
+    <h1 id="newpost-heading">Добавить статью в блог</h1>
+    <p class="lead">Заполните заголовок, краткое и полное содержание, затем выберите изображение публикации.</p>
+</section>
+
+<section class="upload-panel">
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="form-field">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {% for error in form.title.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="form-field">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {% for error in form.description.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="form-field">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            <small class="field-hint">Поддерживаются JPG, JPEG, PNG, GIF и WEBP. Максимальный размер — 5 МБ.</small>
+            {% for error in form.image.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="form-field">
+            {{ form.content.label_tag }}
+            {{ form.content }}
+            {% for error in form.content.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="upload-actions">
+            <button type="submit" class="button">Опубликовать статью</button>
+            <a class="button button-secondary" href="{% url 'blog' %}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

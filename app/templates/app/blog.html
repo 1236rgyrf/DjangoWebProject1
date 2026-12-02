@@ -1,0 +1,49 @@
+{% extends "app/layout.html" %}
+
+{% block page_title %}Статьи блога{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="blog-heading">
+    <p class="eyebrow">Материалы Py Web Lab</p>
+    <h1 id="blog-heading">Блог о Python и веб-разработке</h1>
+    <p class="lead">
+        Статьи о Python, Django, HTML и CSS. Публикации расположены в обратном
+        хронологическом порядке: сначала показываются самые новые материалы.
+    </p>
+    {% if user.is_superuser %}
+    <a class="button" href="{% url 'newpost' %}">Добавить статью</a>
+    {% endif %}
+</section>
+
+{% if posts %}
+<section class="blog-feed" aria-label="Лента статей блога">
+    {% for post in posts %}
+    <article class="blog-card">
+        {% if post.image and post.image.name != "temp.jpg" %}
+        <a class="blog-card-image" href="{{ post.get_absolute_url }}" aria-label="Открыть статью {{ post.title }}">
+            <img src="{{ post.image.url }}" alt="Иллюстрация к статье: {{ post.title }}" width="1200" height="675">
+        </a>
+        {% endif %}
+        <div class="blog-card-content">
+            <p class="blog-category">Python · веб-разработка</p>
+            <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+            <p class="blog-date">
+                Опубликовано: {{ post.posted|date:"d.m.Y H:i" }}
+                {% if post.author %} · Автор: {{ post.author.get_username }}{% else %} · Автор не указан{% endif %}
+            </p>
+            <div class="blog-description">{{ post.description|linebreaks }}</div>
+            <a class="button blog-read-more" href="{{ post.get_absolute_url }}">Читать далее</a>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="info-panel">
+    <h2>Пока нет опубликованных статей</h2>
+    <p>Добавьте первую статью через административный раздел Django.</p>
+    {% if user.is_staff %}
+    <a class="button" href="{% url 'admin:app_blog_add' %}">Добавить статью</a>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

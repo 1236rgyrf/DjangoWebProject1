@@ -1,0 +1,30 @@
+
+{% if user.is_authenticated %}
+
+    <span class="account-greeting">
+        Здравствуйте, {{ user.username }}!
+    </span>
+
+    <form class="logout-form"
+          method="post"
+          action="{% url 'logout' %}">
+
+        {% csrf_token %}
+
+        <button class="logout-button" type="submit">
+            Выйти
+        </button>
+
+    </form>
+
+{% else %}
+
+    <a href="{% url 'login' %}"
+       {% if active_page == 'login' %}
+           class="active"
+           aria-current="page"
+       {% endif %}>
+        Вход
+    </a>
+
+{% endif %}

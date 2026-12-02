@@ -1,0 +1,62 @@
+
+{% extends "app/layout.html" %}
+
+{% block page_title %}Вход{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="login-heading">
+    <p class="eyebrow">Личный доступ</p>
+    <h1 id="login-heading">Вход на сайт</h1>
+    <p class="lead">
+        Введите логин и пароль, указанные при регистрации.
+    </p>
+</section>
+
+<section class="auth-panel">
+
+    {% if form.errors %}
+        <div class="auth-errors" role="alert">
+            Не удалось выполнить вход.
+            Проверьте правильность логина и пароля.
+        </div>
+    {% endif %}
+
+    {% if next %}
+        {% if user.is_authenticated %}
+            <p>
+                У вашей учётной записи нет доступа
+                к запрошенной странице.
+            </p>
+        {% else %}
+            <p>
+                Для просмотра запрошенной страницы
+                необходимо войти.
+            </p>
+        {% endif %}
+    {% endif %}
+
+    <form method="post"
+          action="{% url 'login' %}"
+          class="auth-form">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit" class="button">
+            Войти
+        </button>
+
+    </form>
+
+    <p class="auth-note">
+        Нет учётной записи?
+        <a href="{% url 'registration' %}">
+            Зарегистрироваться
+        </a>.
+    </p>
+
+</section>
+{% endblock %}

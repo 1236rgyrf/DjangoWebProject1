@@ -1,0 +1,60 @@
+{% extends "app/layout.html" %}
+{% load static %}
+
+{% block page_title %}Полезные ресурсы{% endblock %}
+
+{% block content %}
+<section class="page-heading" aria-labelledby="resources-heading">
+    <p class="eyebrow">Подборка материалов</p>
+    <h1 id="resources-heading">Полезные ресурсы</h1>
+    <p class="lead">Ниже представлены официальные документации и справочники, которые помогут изучать Python, HTML и CSS.</p>
+</section>
+
+<section class="resource-list" aria-label="Список образовательных ресурсов">
+    <article class="resource-card">
+        <a class="resource-logo" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer" aria-label="Открыть руководство Python в новой вкладке">
+            <img src="{% static 'app/content/resource-python.png' %}" alt="Значок Python">
+        </a>
+        <div>
+            <h2><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Официальное руководство Python</a></h2>
+            <p>Учебное руководство на сайте Python. Подходит для знакомства с синтаксисом языка, типами данных, функциями и основными конструкциями.</p>
+            <span class="resource-url">docs.python.org</span>
+        </div>
+    </article>
+
+    <article class="resource-card">
+        <a class="resource-logo" href="https://webref.ru/html" target="_blank" rel="noopener noreferrer" aria-label="Открыть справочник HTML">
+            <img src="{% static 'app/content/resource-html.png' %}" alt="Значок HTML">
+        </a>
+        <div>
+            <h2><a href="https://webref.ru/html" target="_blank" rel="noopener noreferrer">Справочник HTML на WebReference</a></h2>
+            <p>Справочник по HTML-тегам и атрибутам. Можно использовать, чтобы уточнить назначение элемента и посмотреть примеры разметки.</p>
+            <span class="resource-url">webref.ru/html</span>
+        </div>
+    </article>
+
+    <article class="resource-card">
+        <a class="resource-logo" href="https://webref.ru/css" target="_blank" rel="noopener noreferrer" aria-label="Открыть справочник CSS">
+            <img src="{% static 'app/content/resource-css.png' %}" alt="Значок CSS">
+        </a>
+        <div>
+            <h2><a href="https://webref.ru/css" target="_blank" rel="noopener noreferrer">Справочник CSS на WebReference</a></h2>
+            <p>Материалы о свойствах CSS, селекторах и способах оформления веб-страниц. Помогает подобрать правила для текста, блоков и изображений.</p>
+            <span class="resource-url">webref.ru/css</span>
+        </div>
+    </article>
+
+    <article class="resource-card">
+        <a class="resource-logo" href="https://developer.mozilla.org/ru/docs/Learn_web_development" target="_blank" rel="noopener noreferrer" aria-label="Открыть MDN Web Docs">
+            <img src="{% static 'app/content/resource-mdn.png' %}" alt="Значок MDN">
+        </a>
+        <div>
+            <h2><a href="https://developer.mozilla.org/ru/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></h2>
+            <p>Учебные материалы по веб-разработке: основы HTML, CSS и JavaScript, а также практические объяснения типичных задач.</p>
+            <span class="resource-url">developer.mozilla.org</span>
+        </div>
+    </article>
+</section>
+
+<p class="back-link"><a class="button button-secondary" href="{% url 'home' %}">← Вернуться на главную страницу</a></p>
+{% endblock %}
